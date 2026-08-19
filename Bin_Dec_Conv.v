@@ -1,5 +1,5 @@
 module Bin_Dec_Conv(
-    input [3:0] bin_i, // 0-15, dau vao tu khoi ALU controler , vi du 5 + 4 = -7/9
+    input [3:0] bin_i, // 0-15, dau vao tu khoi ALU corre , vi du 5 + 4 = -7/9
     input sign_swap,
     output sign_o, // 1 thi LED hien dau -, 0 thi ko hien
     output [3:0] bin_o_dozen, // 0-9

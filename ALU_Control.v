@@ -25,16 +25,16 @@ module ALU_Control(
 
 // Doi mode
 always@(posedge clk or negedge rst_n) begin
-    if(!rst_n)
+    if(~rst_n)
         current_mode = 1'b0;
-    else if (pulse_1s)
+    else if (!mode_swap && pulse_1s)
             current_mode <= ~current_mode;
 end
 
 // Nhap nhay LED
 reg blink_state;
 always @(posedge clk or negedge rst_n) begin
-    if (!rst_n)
+    if (~rst_n)
         blink_state <= 1'b1;
     else if (pulse_1s)
             blink_state <= ~blink_state; // Đảo trạng thái tắt/bật mỗi 1 giây

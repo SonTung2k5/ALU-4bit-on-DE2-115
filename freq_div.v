@@ -4,23 +4,23 @@ module freq_div(
     output clk_div_o
 );
 
-parameter clk_freq_source = 50000000;
-parameter clk_freq_des = 1; // tao ra chu ky 1s
-parameter clk_ratio = clk_freq_source/clk_freq_des; // 50M
-parameter counter_max = clk_ratio - 1; // 0 - 49M
-parameter counter_max_bitwidth = $clog2(counter_max); // 26 bit
+parameter CLK_FREQ_SOURCE = 50000000;
+parameter CLK_FREQ_DES = 1; // tao ra chu ky 1s
+parameter CLK_RATIO = CLK_FREQ_SOURCE/CLK_FREQ_DES; // 50M
+parameter COUNTER_MAX = CLK_RATIO - 1; // 0 - 49M
+parameter COUNTER_MAX_BITWIDTH = $clog2(COUNTER_MAX); // 26 bit
 
-reg [counter_max_bitwidth-1:0] cnt;
+reg [COUNTER_MAX_BITWIDTH-1:0] cnt;
 
 always@(posedge clk or negedge rst_n) begin
     if(!rst_n) 
-        cnt <= {counter_max_bitwidth{1'b0}}; // 26 bit 0
-    else if (cnt < counter_max)
+        cnt <= {COUNTER_MAX_BITWIDTH{1'b0}}; // 26 bit 0
+    else if (cnt < COUNTER_MAX)
         cnt <= cnt + 1;
     else 
-        cnt = {counter_max_bitwidth{1'b0}}; // reset về 0
+        cnt = {COUNTER_MAX_BITWIDTH{1'b0}}; // reset về 0
 end
-assign clk_div_o = (cnt == counter_max); // xuat ra xung neu thoa man
+assign clk_div_o = (cnt == COUNTER_MAX); // xuat ra xung neu thoa man
 
 endmodule
 
